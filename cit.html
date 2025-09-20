@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — citizens</title>
+    <!-- رابط ملف الCSS -->
+    <link rel="stylesheet" href="org.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html" class="active">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="page-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="datacit.html"> Data</a></li>
+          <li><a href="info.html">Information</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="circle-slider">
+          <div class="slides">
+            <img src="اااا\photo_2025-09-19_19-52-33.jpg" alt="صورة 2" />
+            <img src="اااا\photo_2025-09-19_20-05-26.jpg " alt="صورة 3" />
+          </div>
+        </div>
+
+        <div class="text">
+          <h2>Citizens</h2>
+          <p>
+            As an aware citizen, your role in Urban Guards is crucial: Report
+            locations of plastic waste and pollution in streets, malls, and
+            beaches. Share information with the team and community to help
+            researchers and innovators understand the scale of the problem.
+            Contribute to protecting the environment by raising awareness and
+            encouraging others to participate. Your goal: Empower everyone to
+            take an active role in reducing plastic pollution and making their
+            city cleaner and safer.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </footer>
+
+    <script>
+      // سنة تلقائية
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Slider (fade in/out)
+      (function () {
+        const imgs = document.querySelectorAll(".slides img");
+        let i = 0;
+        function show() {
+          imgs.forEach((im, idx) => im.classList.toggle("active", idx === i));
+          i = (i + 1) % imgs.length;
+        }
+        show();
+        setInterval(show, 3000);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — Educational</title>
+    <!-- رابط ملف الCSS -->
+    <link rel="stylesheet" href="org.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html" class="active">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="page-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="data.html"> Data</a></li>
+          <li><a href="offersstudent.html">Offers</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="circle-slider">
+          <div class="slides">
+            <img src="اااا\photo_2025-09-19_20-05-21.jpg" alt="صورة 2" />
+            <img src="اااا\photo_2025-09-19_20-08-26.jpg" alt="صورة 3" />
+          </div>
+        </div>
+
+        <div class="text">
+          <h2>Educational</h2>
+          <p>
+            As an educator or learner in Urban Guards, you can: Access resources
+            and datasets from NASA and other sources to understand plastic
+            pollution. Learn about microplastics, environmental impact, and
+            sustainable solutions through interactive content. Contribute to
+            research and projects by analyzing data and sharing insights with
+            the team. Your goal: Turn knowledge into action by learning,
+            experimenting, and helping develop innovative solutions to reduce
+            plastic pollution.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </footer>
+
+    <script>
+      // سنة تلقائية
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Slider (fade in/out)
+      (function () {
+        const imgs = document.querySelectorAll(".slides img");
+        let i = 0;
+        function show() {
+          imgs.forEach((im, idx) => im.classList.toggle("active", idx === i));
+          i = (i + 1) % imgs.length;
+        }
+        show();
+        setInterval(show, 3000);
+      })();
+    </script>
+  </body>
+</html>

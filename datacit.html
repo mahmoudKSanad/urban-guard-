@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plastic Pollution Map</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+      #map {
+        width: 100%;
+        height: 100vh; /* ياخد طول الشاشة بالكامل */
+      }
+      body {
+        background: #f4f4f4;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* ===========================
+   Header & Navigation (موحد)
+=========================== */
+
+      /* Header */
+      header {
+        background: #2c3e50;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px; /* موحد مع النسق الجديد */
+      }
+
+      /* Brand (logo + site name + slogan) */
+      header .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      header .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #27ae60;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      header .site-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      header .slogan {
+        font-size: 13px;
+        color: #ddd;
+      }
+
+      /* Navigation */
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px; /* موحد */
+        margin: 0;
+        padding: 0;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #27ae60;
+      }
+
+      /* Responsive Nav (للشاشات الصغيرة) */
+      @media (max-width: 900px) {
+        nav ul {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+
+      /* Layout */
+      .page-layout {
+        display: flex;
+        gap: 20px;
+        padding: 30px 6%;
+        align-items: flex-start;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="openGallery">📂 Show Images</button>
+
+    <!-- النافذة المنبثقة -->
+    <div id="imageModal" class="modal">
+      <div class="modal-content">
+        <span id="closeModal">&times;</span>
+        <h2>Pollution Images</h2>
+        <img src="اااا\photo_2025-09-19_21-16-05.jpg" alt="Example 1" />
+        <img src="اااا\photo_2025-09-19_21-16-00.jpg" alt="Example 2" />
+        <img src="PHOTO HOME\photo_2025-09-19_21-15-55.jpg" alt="Example 3" />
+      </div>
+    </div>
+
+    <style>
+      /* زرار */
+      #openGallery {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 1000;
+        background: #2c3e50;
+        color: #fff;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      #openGallery:hover {
+        background: #34495e;
+      }
+
+      /* المودال */
+      .modal {
+        display: none; /* مخفي افتراضياً */
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      .modal-content {
+        background: #fff;
+        margin: 5% auto;
+        padding: 20px;
+        width: 80%;
+        max-width: 600px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .modal-content img {
+        width: 100%;
+        margin-bottom: 15px;
+        border-radius: 6px;
+      }
+
+      /* زرار إغلاق */
+      #closeModal {
+        float: right;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      #closeModal:hover {
+        color: red;
+      }
+    </style>
+
+    <script>
+      const openBtn = document.getElementById("openGallery");
+      const modal = document.getElementById("imageModal");
+      const closeBtn = document.getElementById("closeModal");
+
+      openBtn.addEventListener("click", () => {
+        modal.style.display = "block";
+      });
+
+      closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+
+      // إغلاق المودال عند الضغط برة المحتوى
+      window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    </script>
+
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html" class="active">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      // 1. إنشاء الخريطة
+      var map = L.map("map").setView([31.2156, 29.9553], 11); // وسط اسكندرية كمركز
+
+      // 2. إضافة Tile Layer
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+
+      // 3. البيانات (الإحداثيات + التفاصيل)
+      var locations = [
+        {
+          coords: [31.213, 29.885],
+          name: "Bahary & Anfoushi",
+          details: `
+            Pollution: ~40%<br>
+            Quantity: ~7,000 – 9,000 kg/year<br>
+            Source: Heavy traffic + tourist litter<br>
+            Risk: <b>High</b>
+          `,
+        },
+        {
+          coords: [31.147, 29.883],
+          name: "El-Mex & Dekheila",
+          details: `
+            Pollution: ~30%<br>
+            Quantity: ~4,000 – 5,000 kg/year<br>
+            Source: Factories + Port shipping<br>
+            Risk: <b>Medium</b>
+          `,
+        },
+        {
+          coords: [31.167, 29.9],
+          name: "Sidi Bishr & Asafra",
+          details: `
+            Pollution: ~25%<br>
+            Quantity: ~3,500 – 4,500 kg/year<br>
+            Source: Cafés + Restaurants + Housing<br>
+            Risk: <b>Medium</b>
+          `,
+        },
+        {
+          coords: [31.31, 30.07],
+          name: "Abu Qir & Mamoura",
+          details: `
+            Pollution: ~35%<br>
+            Quantity: ~6,000 – 7,500 kg/year<br>
+            Source: Tourism waste + Beaches<br>
+            Risk: <b>High</b>
+          `,
+        },
+        {
+          coords: [31.25, 32.28],
+          name: "🧭 Port Said – Corniche & Beaches",
+          details: `
+            Pollution: ~38%<br>
+            Quantity: ~6,000 – 7,500 kg/year<br>
+            Source: Plastic bags + Beach visitors<br>
+            Risk: <b>High</b>
+          `,
+        },
+        {
+          coords: [31.26, 32.31],
+          name: "Port Said – Port Area (Commercial Docks)",
+          details: `
+            Pollution: ~55%<br>
+            Quantity: ~10,000 – 12,000 kg/year<br>
+            Source: Shipping waste + Fishing nets<br>
+            Risk: <b>Very High</b>
+          `,
+        },
+        {
+          coords: [31.26, 32.29],
+          name: "Port Said – Downtown (City Center)",
+          details: `
+            Pollution: ~28%<br>
+            Quantity: ~4,000 – 5,000 kg/year<br>
+            Source: Restaurants + Street vendors<br>
+            Risk: <b>Medium</b>
+          `,
+        },
+        {
+          coords: [31.24, 32.32],
+          name: "Port Said – Industrial Zone (South)",
+          details: `
+            Pollution: ~50%<br>
+            Quantity: ~8,000 – 9,500 kg/year<br>
+            Source: Factories + Packaging waste<br>
+            Risk: <b>High</b>
+          `,
+        },
+        {
+          coords: [31.27, 32.28],
+          name: "Port Said – Residential Districts",
+          details: `
+            Pollution: ~20%<br>
+            Quantity: ~2,500 – 3,500 kg/year<br>
+            Source: Household + Small shops<br>
+            Risk: <b>Low / Medium</b>
+          `,
+        },
+      ];
+
+      // 4. إضافة النقاط الحمراء
+      locations.forEach(function (loc) {
+        L.circleMarker(loc.coords, {
+          radius: 8,
+          fillColor: "red",
+          color: "red",
+          weight: 1,
+          opacity: 1,
+          fillOpacity: 0.8,
+        })
+          .addTo(map)
+          .bindPopup(`<b>${loc.name}</b><br>${loc.details}`);
+      });
+    </script>
+  </body>
+</html>

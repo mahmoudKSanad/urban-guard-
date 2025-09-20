@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Tahoma, Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f4f4;
+        color: #333;
+        line-height: 1.6;
+        direction: rtl; /* مهم */
+      }
+
+      /* ===========================
+   Header & Navigation (موحد RTL)
+=========================== */
+      /* Header */
+      header {
+        background: #2c3e50;
+        color: #fff;
+        display: flex;
+        justify-content: space-between; /* يخلي البراند يمين واللينكات شمال */
+        align-items: center;
+        padding: 12px 20px;
+      }
+
+      /* Brand على اليمين */
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-direction: row-reverse; /* اللوجو على أقصى يمين */
+        text-align: right;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #27ae60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .site-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .slogan {
+        font-size: 13px;
+        font-weight: 700;
+        color: #ddd;
+      }
+
+      /* Navigation على الشمال */
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      nav a.active,
+      nav a:hover {
+        color: #27ae60;
+      }
+
+      /* Layout */
+      .page-layout {
+        display: flex;
+        gap: 20px;
+        padding: 30px 6%;
+        align-items: flex-start;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 220px;
+        background: #fff;
+        padding: 16px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .sidebar h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+      .sidebar ul {
+        list-style: none;
+      }
+      .sidebar li {
+        margin: 8px 0;
+      }
+      .sidebar a {
+        color: #27ae60;
+        text-decoration: none;
+      }
+      .sidebar a:hover {
+        color: #155c37;
+      }
+
+      /* Content */
+      .content {
+        flex: 1;
+        background: #fff;
+        padding: 18px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      }
+
+      /* Slider box (fade effect) */
+      .circle-slider {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .slides {
+        position: relative;
+        width: 100%;
+        max-width: 700px;
+        height: 360px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #e9ecef;
+      }
+      .slides img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+      }
+      .slides img.active {
+        opacity: 1;
+      }
+
+      /* Leaderboard */
+      .leaderboard-header {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #27ae60;
+      }
+      .player {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: #f9f9f9;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border-right: 4px solid #27ae60; /* RTL */
+      }
+      .player img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #27ae60;
+      }
+      .player-details {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .player-details .name {
+        font-weight: bold;
+        font-size: 1rem;
+        color: #244;
+      }
+      .player-details .title {
+        font-size: 0.9rem;
+        color: #555;
+      }
+      .player-details .details {
+        font-size: 0.85rem;
+        color: #666;
+      }
+      .player-details .contact {
+        font-size: 0.85rem;
+        color: #27ae60;
+      }
+      .player-points {
+        font-weight: bold;
+        color: #27ae60;
+        font-size: 1rem;
+      }
+
+      /* Forms */
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      form input {
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      form button {
+        background: #27ae60;
+        color: #fff;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      form button:hover {
+        background: #1f8745;
+      }
+
+      /* Text & Footer */
+      .text {
+        margin-top: 8px;
+      }
+      .text h2 {
+        margin-bottom: 8px;
+        color: #244;
+      }
+      footer {
+        width: 100%;
+        text-align: center;
+        padding: 18px;
+        background: #2c3e50;
+        color: #fff;
+        margin-top: 30px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .page-layout {
+          flex-direction: column;
+          padding: 20px;
+        }
+        .sidebar {
+          width: 100%;
+          order: 2;
+        }
+        .content {
+          order: 1;
+        }
+        .slides {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html" class="active">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="page-layout">
+      <main class="content">
+        <div class="leaderboard-header">Your Points: 0</div>
+
+        <form id="playerForm">
+          <input type="text" id="name" placeholder="Name" required />
+          <input type="text" id="title" placeholder="Title" required />
+          <input type="text" id="details" placeholder="Details" required />
+          <input type="text" id="contact" placeholder="Contact Info" required />
+          <input type="file" id="image" accept="image/*" />
+          <button type="submit">Add Informations</button>
+        </form>
+
+        <div id="leaderboard"></div>
+      </main>
+    </div>
+
+    <script>
+      const playerForm = document.getElementById("playerForm");
+      const leaderboard = document.getElementById("leaderboard");
+      const pointsHeader = document.querySelector(".leaderboard-header");
+
+      let totalPoints = 0;
+
+      playerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const title = document.getElementById("title").value;
+        const details = document.getElementById("details").value;
+        const contact = document.getElementById("contact").value;
+        const imageInput = document.getElementById("image");
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          const imgSrc = reader.result || "https://i.pravatar.cc/50";
+          const playerDiv = document.createElement("div");
+          playerDiv.className = "player";
+          playerDiv.innerHTML = `
+          <img src="${imgSrc}" alt="${name}">
+          <div class="player-details">
+            <div class="name">${name}</div>
+            <div class="title">${title}</div>
+            <div class="details">${details}</div>
+            <div class="contact">${contact}</div>
+          </div>
+          <div class="player-points">0</div>
+        `;
+          leaderboard.appendChild(playerDiv);
+        };
+
+        if (imageInput.files[0]) {
+          reader.readAsDataURL(imageInput.files[0]);
+        } else {
+          reader.onload();
+        }
+
+        playerForm.reset();
+      });
+    </script>
+  </body>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</html>

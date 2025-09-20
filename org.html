@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — organization</title>
+    <!-- رابط ملف الCSS -->
+    <link rel="stylesheet" href="org.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html" class="active">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="page-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="data.html"> Data</a></li>
+          <li><a href="offers.html">Offers</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="circle-slider">
+          <div class="slides">
+            <img src="اااا\photo_2025-09-19_19-52-47.jpg" alt="صورة 2" />
+            <img src="اااا\photo_2025-09-19_19-52-42.jpg" alt="صورة 3" />
+          </div>
+        </div>
+
+        <div class="text">
+          <h2>Organization</h2>
+          <p>
+            Role of Organizers in the Plastic Cleanup Initiative Leading the
+            Change Organizers are the heart of the initiative. Your role is to
+            collect plastic from streets, restaurants, and malls, and arrange it
+            in a way that allows visitors to truly see the scale of the problem.
+            Managing the Interactive Exhibit * Display the collected plastic
+            clearly and neatly so visitors can easily understand the massive
+            quantities. * Provide small samples for visitors to conduct
+            practical experiments and explore recycling or innovative reuse
+            methods. * Facilitate communication between participants, including
+            researchers, innovators, and the community, to exchange ideas and
+            solutions. Encouraging Community Engagement * Create an educational
+            and fun experience that raises environmental awareness. * Inspire
+            visitors to actively participate in reducing plastic pollution. *
+            Support innovation through hands-on experiments and small workshops.
+            Why This Matters Organizers connect the problem to the solution,
+            making real change possible through direct interaction and practical
+            experiences. Join us to lead the change and make a real impact on
+            the environment!
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </footer>
+
+    <script>
+      // سنة تلقائية
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Slider (fade in/out)
+      (function () {
+        const imgs = document.querySelectorAll(".slides img");
+        let i = 0;
+        function show() {
+          imgs.forEach((im, idx) => im.classList.toggle("active", idx === i));
+          i = (i + 1) % imgs.length;
+        }
+        show();
+        setInterval(show, 3000);
+      })();
+    </script>
+  </body>
+</html>

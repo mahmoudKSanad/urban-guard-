@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — space data, clear earth</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- مكتبة AOS للأنيميشن -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- ====== Header & Navbar ====== -->
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ====== Hero Section ====== -->
+    <section class="hero">
+      <div class="text" data-aos="fade-up">
+        <h1>Welcome to Urban Guards 🌍</h1>
+        <p>
+          Together, we protect our city from the hidden threat of microplastics.
+          <br />
+          <strong
+            ><em
+              >"We innovate smart solutions to fight pollution and build a
+              cleaner, more sustainable future."</em
+            ></strong
+          >
+        </p>
+      </div>
+
+      <div class="circle-slider" data-aos="fade-up">
+        <div class="slides">
+          <img
+            src="PHOTO HOME\hhhhh\photo_2025-09-19_19-29-16.jpg"
+            class="fade active"
+            alt="صورة 1"
+          />
+          <img
+            src="PHOTO HOME\hhhhh\photo_2025-09-19_19-29-34.jpg"
+            class="fade"
+            alt="صورة 2"
+          />
+          <img
+            src="PHOTO HOME\hhhhh\photo_2025-09-19_19-29-25.jpg"
+            class="fade"
+            alt="صورة 3"
+          />
+        </div>
+      </div>
+    </section>
+    <!-- ====== Separator ====== -->
+    <div class="separator" data-aos="fade-up"></div>
+    <div class="features">
+      <div class="feature" data-aos="fade-up" data-aos-delay="100" id="feature3">
+        <h3>Who We Are</h3>
+        <p data-aos="fade-up">
+          We are Pollution Busters, a team driven by innovation and
+          sustainability. Our mission is to tackle one of the hidden threats in
+          our cities: microplastics. These invisible particles are created when
+          plastic waste breaks down under sunlight, spreading through our air,
+          soil, and water. They don’t just pollute — they enter our bodies, our
+          food, and our future.
+        </p>
+      </div>
+      
+      <div class="features">
+        <div class="feature" data-aos="fade-up" data-aos-delay="100" id="feature2">
+          <h3>Our Mission</h3>
+          <p>
+            
+
+            To empower communities and institutions with the tools, data, and knowledge they need to reduce the harmful impacts of plastic pollution in cities exposed to high levels of sunlight.
+          </p>
+        </div>
+        <div class="features">
+          <div class="feature" data-aos="fade-up" data-aos-delay="100" id="feature1">
+            <h3>Our Vision</h3>
+            <p>
+              A world where cities are not only cleaner but also resilient to the invisible dangers of microplastics — supported by data, innovation, and collective action.
+            </p>
+          </div>
+    <!-- ====== Separator ====== -->
+    <div class="separator" data-aos="fade-up"></div>
+
+    <!-- ====== Center Image & Features ====== -->
+    <section class="center-image">
+      <img
+        src="PHOTO HOME\photo_2025-09-19_16-45-31.jpg"
+        alt="sun"
+        data-aos="fade-up"
+      />
+      <p data-aos="fade-up"> 
+        UV rays are a type of light that comes from the sun. We can’t see them, but they are very strong and can affect our skin, eyes, and other materials like plastic.
+        What UV Rays Do:
+        
+        To people: UV rays can cause sunburn, skin aging, and even skin cancer if we’re exposed too much.
+        
+        Fun fact: That’s why we use sunscreen, sunglasses, and UV-protective materials — to block the harmful effects of UV.</p>
+
+        <img
+        src="PHOTO HOME\photo_2025-09-19_16-45-21.jpg"
+        alt="sun"
+        data-aos="fade-up"
+      />
+      <p data-aos="fade-up"> 
+        
+When plastic is left in the sun, it starts to break into tiny pieces called microplastics. This happens because the sunlight damages the plastic over time.
+UV rays make plastic break down over time. Plastic left outside in the sun becomes weak, cracks, and turns into tiny pieces (microplastics).</p>
+<img
+        src="PHOTO HOME\photo_2025-09-19_16-45-25.jpg"
+        alt="sun"
+        data-aos="fade-up"
+      />
+      <p> 
+        
+
+        As plastic breaks down, it releases harmful chemicals. These chemicals and microplastics can pollute the soil, water, and air.
+        Example: A plastic bottle left on the beach can break down in the sun. Tiny plastic pieces and chemicals can go into the ocean, harming fish and other animals. People can also be affected when they eat seafood with microplastics.</p>
+        <img
+        src="PHOTO HOME\photo_2025-09-19_16-57-39.jpg"
+        alt="sun"
+        data-aos="fade-up"
+      />
+      <p data-aos="fade-up"> 
+        
+
+        This pollution is dangerous for:
+
+Animals: they can eat the plastic and get sick.
+
+People: chemicals can affect our health.
+
+Nature: it makes the environment dirty and unsafe.</p>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <div class="footer">
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // تحديث السنة تلقائيًا
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // سلايدر الصور (Fade in/out)
+      let index = 0;
+      const slides = document.querySelectorAll(".slides img");
+      function showSlide() {
+        slides.forEach((img, i) => {
+          img.classList.remove("active");
+          if (i === index) img.classList.add("active");
+        });
+        index = (index + 1) % slides.length;
+      }
+      setInterval(showSlide, 3000);
+    </script>
+
+    <!-- مكتبة AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>

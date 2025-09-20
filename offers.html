@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — جيف اس بلاستيك</title>
+    <link rel="stylesheet" href="offers.css" />
+  </head>
+  <body>
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ===== Main Content ===== -->
+    <main class="blocks-page">
+      <h2>إضافة بلوك جديد</h2>
+      <form id="blockForm">
+        <div class="form-row">
+          <label
+            >النوع:
+            <select id="type">
+              <option value="reward">Reward</option>
+              <option value="project">Project</option>
+            </select>
+          </label>
+          <label
+            >الاسم:
+            <input type="text" id="name" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label
+            >العنوان:
+            <input type="text" id="title" required />
+          </label>
+          <label
+            >المطلوب:
+            <input type="text" id="needed" required />
+          </label>
+        </div>
+        <label
+        >للتواصل
+        <input type="text" id="needed" required />
+      </label>
+    </div>
+        <div class="form-row">
+          <label
+            >Reward:
+            <input type="text" id="reward" placeholder="لو Project سيبه فاضي" />
+          </label>
+        </div>
+
+        <button type="submit">➕ إضافة بلوك</button>
+      </form>
+
+      <hr />
+
+      <div class="columns">
+        <!-- عمود الريواردز -->
+        <section>
+          <h2>Rewards</h2>
+          <div id="rewardsContainer"></div>
+        </section>
+
+        <!-- عمود البروجيكتس -->
+        <section>
+          <h2>Projects</h2>
+          <div id="projectsContainer"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const form = document.getElementById("blockForm");
+      const rewardsContainer = document.getElementById("rewardsContainer");
+      const projectsContainer = document.getElementById("projectsContainer");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const type = document.getElementById("type").value;
+        const name = document.getElementById("name").value;
+        const title = document.getElementById("title").value;
+        const needed = document.getElementById("needed").value;
+        const reward = document.getElementById("reward").value;
+
+        const block = document.createElement("section");
+        block.className = `block ${type}`;
+        block.innerHTML = `
+          <h3>${name}</h3>
+          <p>العنوان: <span>${title}</span></p>
+          <p>المطلوب: <span>${needed}</span></p>
+          ${type === "reward" ? `<p>Reward: <span>${reward}</span></p>` : ""}
+        `;
+
+        // 🟢 هنا تحطي الكود بتاعك
+        if (type === "reward") {
+          rewardsContainer.appendChild(block);
+
+          // خزّن الريوارد
+          let savedRewards = JSON.parse(
+            localStorage.getItem("rewards") || "[]"
+          );
+          savedRewards.push({ name, title, needed, reward });
+          localStorage.setItem("rewards", JSON.stringify(savedRewards));
+        } else {
+          projectsContainer.appendChild(block);
+
+          // خزّن البروجيكت
+          let savedProjects = JSON.parse(
+            localStorage.getItem("projects") || "[]"
+          );
+          savedProjects.push({ name, title, needed });
+          localStorage.setItem("projects", JSON.stringify(savedProjects));
+        }
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

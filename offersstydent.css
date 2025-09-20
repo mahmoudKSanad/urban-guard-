@@ -1,0 +1,122 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Arial, sans-serif;
+}
+body {
+  background: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+  direction: rtl;
+}
+
+/* ===========================
+   Header & Navigation (موحد)
+=========================== */
+
+/* Header */
+header {
+  background: #2c3e50;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #27ae60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+}
+nav a.active,
+nav a:hover {
+  color: #27ae60;
+}
+
+/* Projects Page */
+.projects-page {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 6%;
+}
+.projects-page h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #244;
+}
+
+/* Projects Grid */
+#projectsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.project {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+}
+.project h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #27ae60;
+}
+.project p {
+  margin-bottom: 8px;
+}
+.project span {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 18px;
+  background: #2c3e50;
+  color: #fff;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .projects-page {
+    padding: 0 20px;
+  }
+  #projectsContainer {
+    grid-template-columns: 1fr;
+  }
+}

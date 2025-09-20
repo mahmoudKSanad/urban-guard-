@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Urban Gaurds — المشاريع</title>
+    <link rel="stylesheet" href="offersstydent.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">UG</div>
+        <div>
+          <div class="site-name">Urban Gaurds</div>
+          <div class="slogan">space data , clear earth</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="org.html">Organization</a></li>
+          <li><a href="cit.html">Citizens</a></li>
+          <li><a href="edu.html">Educational</a></li>
+          <li><a href="give.html">Give us plastic</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="projects-page">
+      <h2>المشاريع (Projects)</h2>
+      <div id="projectsContainer"></div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Urban Gaurds — space data , clear earth
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const projectsContainer = document.getElementById("projectsContainer");
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+
+      if (projects.length === 0) {
+        projectsContainer.innerHTML = "<p>🚫 لا توجد مشاريع مضافة.</p>";
+      } else {
+        projects.forEach((p) => {
+          const block = document.createElement("section");
+          block.className = "project";
+          block.innerHTML = `
+          <h3>${p.name}</h3>
+          <p>العنوان: <span>${p.title}</span></p>
+          <p>المطلوب: <span>${p.needed}</span></p>
+        `;
+          projectsContainer.appendChild(block);
+        });
+      }
+    </script>
+  </body>
+</html>
